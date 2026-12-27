@@ -526,7 +526,9 @@ wblank(uint32_t color)
 	}
 	xw.band = 0;
 	xw.blank = color;
-	wneed(1);
+	/* the whole window is blank and drawn again, so the band must cover it,
+	 * or rows left undrawn stay transparent until something forces them */
+	wneed(win.h);
 	wdamage(0, win.h);
 }
 
